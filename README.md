@@ -411,7 +411,7 @@ This means that it's sometimes better to gear down the movement using a lead scr
 
 However, microsteps are very useful for smooth running, especially if you always step until the full step position is reached. In fact, the Trinamic TMC series controllers do this internally, dividing each full step into 256 microsteps. This is called _MicroPlyer™_ and it's what makes these controllers "silent".
 
-Another disadvantage of microstepping is that if power is cut to the drivers, the motor will move to the nearest fullstep position - unpowered motors always lock at the fullstep position. This makes re-starting an operation at the _exact_ place where is stopped is very difficult. The TRINAMIC controllers have an `MSCNT` register which holds the microstep position, so clever software is needed to restore the exact microstep position when power is returned to the drivers. This is described in the TMC2209 data sheet p15, 'Restart the Stepper Motor Without Position Loss'.
+Another disadvantage of microstepping is that if power is cut to the drivers, the motor will move to the nearest fullstep position - unpowered motors always lock at the fullstep position. This makes it difficult to re-start an operation at the position where it was stopped. The TRINAMIC controllers have an `MSCNT` register which holds the microstep position, so clever software could restore the exact microstep position. This is described in the TMC2209 data sheet p15, 'Restart the Stepper Motor Without Position Loss'. But I think you cannot guarantee that the torque will be the same.
 
 <!-- TODO add a library feature to do this? -->
 
@@ -465,7 +465,7 @@ For speed, use an interrupt from the DIAG output. Or poll the `IOIN.DIAG` bit re
 <a name="otp"></a>
 ## One Time Programming (OTP), p26
 
-_One Time Programming_ is only needed if the chip cannot be configured via the UART. The default configuration is programmed into the chip and is restored on power-up. 
+_One Time Programming_ is only needed if the chip cannot be configured via the UART interface when it's soldered on the board. The default configuration is programmed into the chip and is restored on power-up. 
 
 OTP memory can be programmed only once. Bits can be programmed from `0` to `1`, but not from `1` back to a `0`.
 
@@ -533,5 +533,5 @@ https://www.faulhaber.com/en/know-how/application-notes
 # Joke of the Week
 
 _What's the difference between hardware and software?_ \
-_Hardware is all the parts you can hit with a hammer._
+_Hardware is all the parts you can smash up with a sledge hammer._
 
