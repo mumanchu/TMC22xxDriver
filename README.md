@@ -533,5 +533,5 @@ https://www.faulhaber.com/en/know-how/application-notes
 # Joke of the Week
 
 _What's the difference between hardware and software?_ \
-_Hardware is all the parts you can smash up with a sledge hammer._
+_Hardware is all the parts you can smash up with a hammer._
 
